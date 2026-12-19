@@ -1,0 +1,23 @@
+Funding 3 member accounts on testnet…
+  Sari (warung kopi): GBWLG4GDEOYOJOVXNYPDX2BTRRYHZUQBJF4FCF2WRMEZQPW5336TEH7W
+  Budi (bengkel): GCGZS322YA6GTBJSM34G5DIV3A7THOO5Q6B6QP764UK6BW3OMPBJFAOR
+  Rina (toko kue): GA6LZVSHYA6BX6UDH56Y2XBKNHFAU3Q46FQBHPIABS4QQSMMA2Z5G6AG
+
+Circle "arisan-umkm-cimahi" pot: GCHUAMQY4WWEYXMXE5DXEY4BYZZDJDNXQUTQPROMXXCATZ2WRPWR4Z27
+Round 0: each member contributes 10 XLM…
+  contribution tx 8fc97ef67171eba759a41fed05f0a2ced0883c4e8db6693063b22be0059588fb
+  contribution tx b770d0dc77b8577a5ebd9a05cb32c69782d31a2ee0c27d66741f416cb6f07360
+  contribution tx 399c02df97c67bbbd5a2fab14e3b3794c330112f68a0aaee0c1c1dbffacf42e5
+Pot balance: 10030.0000000 XLM
+
+Payout round 0 -> Sari (warung kopi): 30.0000000 XLM as claimable balance
+  payout tx 4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee
+  claimable balance id 00000000c628341f45ca316c2db145d6344b64e1edc38b18d2477540474f30a42264b600
+
+Sari (warung kopi) claimed: 9989.9999900 -> 10019.9999800 XLM (claim tx 1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca)
+
+Verify on Stellar Expert (testnet):
+  https://stellar.expert/explorer/testnet/tx/4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee
+  https://stellar.expert/explorer/testnet/tx/1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca
+
+DEMO OK
