@@ -1,17 +1,25 @@
 {
   "name": "arisan-orbit",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "1.1.0",
+  "description": "Rotating savings circles (arisan) for Indonesian micro-businesses on Stellar: multisig pot, claimable-balance payouts.",
+  "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "demo": "node demo.mjs"
+    "demo": "node demo.mjs",
+    "test": "node --test test/circle.test.mjs"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "stellar",
+    "arisan",
+    "rosca",
+    "multisig",
+    "claimable-balance"
+  ],
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
-  },
-  "type": "module"
+  }
 }

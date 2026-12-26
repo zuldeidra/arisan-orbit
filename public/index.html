@@ -1,26 +1,116 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ArisanOrbit — Arisan UMKM di Stellar</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArisanOrbit — rotating savings without a treasurer who can run off</title>
+<meta name="description" content="Arisan (rotating savings) for Indonesian micro-businesses on Stellar: multisig pot, claimable-balance payouts locked to the recipient.">
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#0b1026;color:#eef}
-main{max-width:760px;margin:0 auto;padding:32px 20px}
-h1{font-size:2.2rem;margin:.2em 0}.tag{color:#9db4ff}
-.card{background:#151b3d;border:1px solid #2a3570;border-radius:16px;padding:20px;margin:16px 0}
-.step{display:flex;gap:12px;margin:10px 0}.n{background:#ffb703;color:#111;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:700;flex:none}
-code{color:#ffd166;word-break:break-all}button{background:#ffb703;border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+:root{--bg:#0b1026;--card:#151b3d;--line:#2a3570;--ink:#eef1ff;--mut:#9db4ff;--gold:#ffb703;--ok:#2ee6a8}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:radial-gradient(900px 500px at 80% -10%,#23307a,var(--bg));color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:36px 20px 64px}
+.tag{color:var(--mut);letter-spacing:.14em;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:.15em 0;line-height:1.05}
+.lede{font-size:1.13rem;line-height:1.55;max-width:44em}
+.lede b{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.member{border:1px solid var(--line);border-radius:14px;padding:16px;background:#101736}
+.member .who{font-weight:800;font-size:1.05rem}.member .role{color:var(--mut);font-size:.9rem}
+.member .bal{font-size:1.5rem;font-weight:800;margin:.35em 0}
+.member.paid{border-color:var(--ok)}.member.recipient{outline:2px solid var(--gold)}
+button{background:var(--gold);border:0;padding:11px 18px;border-radius:11px;font-weight:800;cursor:pointer;font-size:.98rem}
+button:disabled{opacity:.35;cursor:default}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.potwrap{text-align:center;padding:8px 0}
+.pot{font-size:2.6rem;font-weight:900;color:var(--gold)}
+.bar{height:14px;background:#0d1330;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));transition:width .5s}
+.status{min-height:1.5em;color:var(--mut);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{color:#ffd166;word-break:break-all;font-size:.85em}
+a{color:#8fd0ff}.small{color:var(--mut);font-size:.92rem;line-height:1.5}
+.step{display:flex;gap:12px;margin:12px 0;line-height:1.5}
+.n{background:var(--gold);color:#111;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:800;flex:none}
 </style></head><body><main>
-<p class="tag">STELLAR TESTNET · ROTATING SAVINGS</p>
+<p class="tag">STELLAR TESTNET · ROTATING SAVINGS · MULTISIG POT</p>
 <h1>🪐 ArisanOrbit</h1>
-<p>Arisan UMKM tanpa bendahara kabur: semua anggota setor ke pot bersama di Stellar,
-penerima ronde menerima seluruh pot sebagai <b>claimable balance</b> yang hanya bisa
-diklaim dengan kunci dia sendiri.</p>
-<div class="card"><h2>Cara kerja</h2>
-<div class="step"><span class="n">1</span><p>Buat lingkaran arisan: anggota + setoran tetap per ronde.</p></div>
-<div class="step"><span class="n">2</span><p>Tiap anggota setor XLM ke akun pot (memo <code>arisan:r0</code>).</p></div>
-<div class="step"><span class="n">3</span><p>Pot penuh → payout claimable balance ke penerima ronde ini.</p></div>
-<div class="step"><span class="n">4</span><p>Penerima klaim sendiri. Bendahara tidak bisa mengalihkan dana.</p></div></div>
-<div class="card"><h2>Bukti testnet</h2>
-<p>Payout tx <code>4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee</code></p>
-<p>Claim tx <code>1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca</code></p>
-<p>Jalankan demo sendiri: <code>npm install && node demo.mjs</code></p></div>
-</main></body></html>
+<p class="lede">Arisan is how millions of Indonesian warung owners, market sellers and neighbourhood
+groups save together — and its #1 failure is the treasurer (<i>bendahara</i>) holding everyone's money.
+ArisanOrbit removes the treasurer from the money path: the pot is a <b>Stellar multisig account</b>
+no single person can move, and each payout is a <b>claimable balance locked to the recipient's key</b>.</p>
+
+<div class="card">
+<h2>Try a full rotation (interactive simulation of the testnet demo)</h2>
+<p class="small">Same rules as <code>demo.mjs</code>: 3 members × 10 XLM per round, payout needs
+2-of-3 member signatures, recipient claims with their own key. This page simulates it in your
+browser; the repo demo runs it for real on Stellar testnet.</p>
+<div class="grid" id="members"></div>
+<div class="potwrap">
+<div class="small" id="roundLabel">Round 1 of 3 — Sari receives this round</div>
+<div class="pot"><span id="potAmt">0</span> XLM</div>
+<div class="bar"><i id="barFill"></i></div>
+<p class="status" id="status">Each member contributes 10 XLM to the multisig pot.</p>
+<button id="actBtn">Contribute — Sari pays 10 XLM</button>
+<button class="ghost" id="resetBtn">Reset</button>
+</div>
+</div>
+
+<div class="card"><h2>Why the treasurer can't run off</h2>
+<div class="step"><span class="n">1</span><p><b>Multisig pot.</b> The pot account's master key is disabled (weight 0); every member is a signer. Moving money out needs a majority co-signing — one person alone gets rejected by the protocol.</p></div>
+<div class="step"><span class="n">2</span><p><b>Locked payout.</b> The pot pays the round recipient as a claimable balance. Only the recipient's key can claim it; it cannot be redirected afterwards.</p></div>
+<div class="step"><span class="n">3</span><p><b>Public record.</b> Every contribution is an on-chain payment with memo <code>arisan:r&lt;round&gt;</code> — the paper notebook becomes auditable by every member, forever.</p></div>
+</div>
+
+<div class="card"><h2>Proof on Stellar testnet</h2>
+<table>
+<tr><th>Step</th><th>Transaction</th></tr>
+<tr><td>3 contributions × 10 XLM</td><td><code>8fc97ef6…9588fb</code> · <code>b770d0dc…f07360</code> · <code>399c02df…acf42e5</code></td></tr>
+<tr><td>30 XLM claimable-balance payout</td><td><a href="https://stellar.expert/explorer/testnet/tx/4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee"><code>4a25edef…6708ee</code></a></td></tr>
+<tr><td>Recipient claim</td><td><a href="https://stellar.expert/explorer/testnet/tx/1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca"><code>1634273f…70dca</code></a></td></tr>
+</table>
+<p class="small">Reproduce it yourself: <code>npm install &amp;&amp; node demo.mjs</code> — a full 3-round
+rotation, everyone receives the pot once, ~1 minute, no real funds.
+Repo: <a href="https://github.com/zuldeidra/arisan-orbit">github.com/zuldeidra/arisan-orbit</a></p>
+</div>
+
+<p class="small">Built for Stellar Hacks: Full Orbit (DoraHacks, Dec 2026). Honest limits: demo
+denomination is XLM (production: USDC on Stellar), member onboarding and IDR on/off-ramp via
+anchors are roadmap, and a Soroban contract can later enforce rotation order on-chain.</p>
+</main>
+<script>
+const NAMES=[["Sari","warung kopi"],["Budi","bengkel"],["Rina","toko kue"]];
+let round,paid,balances,phase; // phase: contribute -> payout -> claim -> next
+const $=id=>document.getElementById(id);
+function reset(){round=0;paid=[false,false,false];balances=[10000,10000,10000];phase="contribute";render("Each member contributes 10 XLM to the multisig pot.");}
+function pot(){return paid.filter(Boolean).length*10;}
+function render(status){
+  $("members").innerHTML=NAMES.map(([n,r],i)=>
+    `<div class="member ${paid[i]?"paid":""} ${i===round%3?"recipient":""}">
+     <div class="who">${n} ${i===round%3?"👑":""}</div><div class="role">${r}${i===round%3?" · receives this round":""}</div>
+     <div class="bal">${balances[i].toLocaleString()} XLM</div>
+     <div class="small">${paid[i]?"✅ contributed 10 XLM":"⏳ not yet contributed"}</div></div>`).join("");
+  $("potAmt").textContent=pot();
+  $("barFill").style.width=(pot()/30*100)+"%";
+  $("roundLabel").textContent=round<3?`Round ${round+1} of 3 — ${NAMES[round%3][0]} receives this round`:"Rotation complete";
+  if(status)$("status").textContent=status;
+  const btn=$("actBtn");
+  if(round>=3){btn.textContent="✅ Everyone received the pot once";btn.disabled=true;return;}
+  btn.disabled=false;
+  if(phase==="contribute"){const i=paid.indexOf(false);btn.textContent=`Contribute — ${NAMES[i][0]} pays 10 XLM`;}
+  else if(phase==="payout")btn.textContent=`Payout — 2-of-3 members co-sign 30 XLM to ${NAMES[round%3][0]}`;
+  else btn.textContent=`Claim — ${NAMES[round%3][0]} claims with her own key`;
+}
+$("actBtn").onclick=()=>{
+  if(phase==="contribute"){
+    const i=paid.indexOf(false);paid[i]=true;balances[i]-=10;
+    if(paid.every(Boolean)){phase="payout";render("Pot full: 30 XLM. No single member can move it — payout needs 2-of-3 signatures.");}
+    else render(`${NAMES[i][0]} contributed (memo arisan:r${round}). Auditable on-chain.`);
+  }else if(phase==="payout"){
+    phase="claim";render(`30 XLM locked as a claimable balance for ${NAMES[round%3][0]} only. Nobody can redirect it now.`);
+  }else{
+    balances[round%3]+=30;round++;paid=[false,false,false];phase="contribute";
+    render(round>=3?"Full rotation done: everyone contributed 30 and received 30. No treasurer ever held the money."
+                   :`${NAMES[round-1][0]} claimed. Next round: ${NAMES[round%3][0]} receives.`);
+  }
+};
+$("resetBtn").onclick=reset;reset();
+</script></body></html>

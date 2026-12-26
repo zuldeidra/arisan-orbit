@@ -1,23 +1,43 @@
 Funding 3 member accounts on testnet…
-  Sari (warung kopi): GBWLG4GDEOYOJOVXNYPDX2BTRRYHZUQBJF4FCF2WRMEZQPW5336TEH7W
-  Budi (bengkel): GCGZS322YA6GTBJSM34G5DIV3A7THOO5Q6B6QP764UK6BW3OMPBJFAOR
-  Rina (toko kue): GA6LZVSHYA6BX6UDH56Y2XBKNHFAU3Q46FQBHPIABS4QQSMMA2Z5G6AG
+  Sari (warung kopi): GC4GKI5ANH6SVKV2NMXO7NA6AWQ6YB4PB355G2YBWQHIQOIDBUKHGJCI
+  Budi (bengkel): GDDMJL6D2S5A3LWYJEQ3FIN3QZPMDGH5HV37MKTEROYJXNQXSB3AZHCE
+  Rina (toko kue): GB2FAUBXH6FHFBFJREIUZX53OQT2OGMFFKKWRQOXP3YJ544JRUXVUXUX
 
-Circle "arisan-umkm-cimahi" pot: GCHUAMQY4WWEYXMXE5DXEY4BYZZDJDNXQUTQPROMXXCATZ2WRPWR4Z27
+Circle "arisan-umkm-cimahi" multisig pot: GBDE27TMNFZGMOLBXXYQ64VKLLWYZGTX2QHFFAK7FLGUFFDEYIDCMSJD
+  threshold 2-of-3, master key disabled
+  setup tx 398beb8a5121ddad95e523a07049fcbeea8bd68137468d8a91dc92fff2b7eb3f
+
 Round 0: each member contributes 10 XLM…
-  contribution tx 8fc97ef67171eba759a41fed05f0a2ced0883c4e8db6693063b22be0059588fb
-  contribution tx b770d0dc77b8577a5ebd9a05cb32c69782d31a2ee0c27d66741f416cb6f07360
-  contribution tx 399c02df97c67bbbd5a2fab14e3b3794c330112f68a0aaee0c1c1dbffacf42e5
-Pot balance: 10030.0000000 XLM
+  contribution tx b2f78b05c13e0963b4e9d4134e1ccd761e61c963e7e153e52e0fa59e4fc6be1a
+  contribution tx 6f5b005f535d2cb60cfea4cd99ad8f4b39a87c7af30817f563d7d9ac93e3a1b1
+  contribution tx 01ad9ec3fdb54d51413a7c69341ae6fe14bf534bce905253d880bab97ccc7e40
+Payout round 0 -> Sari (warung kopi): 30.0000000 XLM claimable balance
+  payout tx 152bc77fd15c3a0ee7c67a2eac10362cfc9a4893e7b23cc1f27829e0e19c4d1d (signed by Sari (warung kopi) + Budi (bengkel))
+  Sari (warung kopi) claimed it (claim tx 094a66840f4ff2f45d7fb731d54520def0f88694c98ea7a1a605efe72956756c)
 
-Payout round 0 -> Sari (warung kopi): 30.0000000 XLM as claimable balance
-  payout tx 4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee
-  claimable balance id 00000000c628341f45ca316c2db145d6344b64e1edc38b18d2477540474f30a42264b600
+Round 1: each member contributes 10 XLM…
+  contribution tx 98afc926538992c1d08cad53665dd32351e32593a3fa38d354759bc5e1fd16a7
+  contribution tx 1e7ef6faad9269f154b633d713b69cb9ac768f66c843443f55aea9ca76ccc605
+  contribution tx d39214a4cb3740c315053d9c49b59c63f0f2e1d1cd738ea1819d98b9d7e21755
+Payout round 1 -> Budi (bengkel): 30.0000000 XLM claimable balance
+  payout tx e74d5fb3205e6f19765700c2ed24493e3d822f8d383b5ee4762a973ec8bd8ed6 (signed by Budi (bengkel) + Rina (toko kue))
+  Budi (bengkel) claimed it (claim tx 59c5bca07fccbc56f97aa40e84405aeed39c9d403a868e3b5f06b5cbbe6b3dd3)
 
-Sari (warung kopi) claimed: 9989.9999900 -> 10019.9999800 XLM (claim tx 1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca)
+Round 2: each member contributes 10 XLM…
+  contribution tx 3a02cadaee99876e99a40ad373a4d65ef9c1cba772bcdd46b9d5e10a995937b9
+  contribution tx 26de02a81423b56a35ee8f30537772d81d1e363ebcd53f14530b994acb0585dc
+  contribution tx 955215c57e0e4ea5f1095ef6dd7a39cb698648483a241b882cfc21d077786d37
+Payout round 2 -> Rina (toko kue): 30.0000000 XLM claimable balance
+  payout tx 2e245e0cf055dc766d3efe36b6dde561e01f8a283fd3d63041b7a2c3936d2c7f (signed by Rina (toko kue) + Sari (warung kopi))
+  Rina (toko kue) claimed it (claim tx 73eded4d9f353b7b9cf33cd6dbc11027fd97c7002c0ca567178e228e329c2ad5)
 
-Verify on Stellar Expert (testnet):
-  https://stellar.expert/explorer/testnet/tx/4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee
-  https://stellar.expert/explorer/testnet/tx/1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca
+Final balances (start -> end, fees only difference):
+  Sari (warung kopi): 10000.0000000 -> 9999.9999600 XLM
+  Budi (bengkel): 10000.0000000 -> 9999.9999600 XLM
+  Rina (toko kue): 10000.0000000 -> 9999.9999600 XLM
+Pot left: 9999.9999300 XLM (base reserve only)
 
-DEMO OK
+16 transactions total. Verify any of them:
+  https://stellar.expert/explorer/testnet/tx/<hash>
+
+DEMO OK — full rotation complete, everyone received the pot once.

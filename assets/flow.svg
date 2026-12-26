@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" font-family="system-ui,sans-serif">
+<rect width="1200" height="420" rx="24" fill="#0b1026"/>
+<text x="48" y="62" fill="#9db4ff" font-size="20" font-weight="700" letter-spacing="3">ARISANORBIT · STELLAR TESTNET</text>
+<text x="48" y="112" fill="#eef1ff" font-size="42" font-weight="800">Rotating savings, no treasurer to run off</text>
+<g font-size="21" fill="#eef1ff">
+<rect x="48" y="160" width="300" height="190" rx="18" fill="#151b3d" stroke="#2a3570"/>
+<text x="76" y="208" font-weight="800" font-size="25">👥 Members</text>
+<text x="76" y="248">Sari · Budi · Rina</text>
+<text x="76" y="284">each pays 10 XLM / round</text>
+<text x="76" y="320" fill="#ffd166" font-size="18">memo arisan:r0 — auditable</text>
+<rect x="450" y="160" width="300" height="190" rx="18" fill="#151b3d" stroke="#ffb703" stroke-width="3"/>
+<text x="478" y="208" font-weight="800" font-size="25">🔐 Multisig pot</text>
+<text x="478" y="248">master key disabled</text>
+<text x="478" y="284">payout needs 2-of-3</text>
+<text x="478" y="320" fill="#ffd166" font-size="18">one person alone: rejected</text>
+<rect x="852" y="160" width="300" height="190" rx="18" fill="#151b3d" stroke="#2ee6a8" stroke-width="3"/>
+<text x="880" y="208" font-weight="800" font-size="25">👑 Recipient</text>
+<text x="880" y="248">30 XLM claimable balance</text>
+<text x="880" y="284">locked to her key only</text>
+<text x="880" y="320" fill="#ffd166" font-size="18">claims it herself</text>
+</g>
+<g stroke="#ffb703" stroke-width="5" fill="#ffb703">
+<line x1="356" y1="255" x2="436" y2="255"/><path d="M436 243 L458 255 L436 267 Z"/>
+<line x1="758" y1="255" x2="838" y2="255"/><path d="M838 243 L860 255 L838 267 Z"/>
+</g>
+<text x="48" y="396" fill="#9db4ff" font-size="19">Full rotation demo: 3 rounds, everyone receives the pot once — node demo.mjs</text>
+</svg>
