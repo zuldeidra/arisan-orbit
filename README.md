@@ -7,7 +7,7 @@ with no treasurer who can run off with the pot.**
 
 | | |
 |---|---|
-| **Live demo** | `npm start` → http://localhost:3000 (interactive rotation simulation + proof links). Static page, deployable as-is to GitHub Pages. |
+| **Live demo** | https://zuldeidra.github.io/arisan-orbit/ (interactive simulation) · `npm start` for local UI |
 | **Real testnet demo** | `npm install && node demo.mjs` — full 3-round rotation on Stellar testnet, ~1 minute, no real funds |
 | **Tests** | `npm test` — offline unit tests for rotation, multisig threshold, pot math, validation |
 | **Proof** | Multisig setup tx [`398beb8a…b7eb3f`](https://stellar.expert/explorer/testnet/tx/398beb8a5121ddad95e523a07049fcbeea8bd68137468d8a91dc92fff2b7eb3f) · Final payout tx [`2e245e0c…c7f`](https://stellar.expert/explorer/testnet/tx/2e245e0cf055dc766d3efe36b6dde561e01f8a283fd3d63041b7a2c3936d2c7f) · Final claim tx [`73eded4d…d5`](https://stellar.expert/explorer/testnet/tx/73eded4d9f353b7b9cf33cd6dbc11027fd97c7002c0ca567178e228e329c2ad5) |
@@ -70,15 +70,15 @@ they started, minus fees — that is the point of a rotation). Expected last lin
 
 ## Verified testnet transactions
 
-First verified round (3 members × 10 XLM → 30 XLM payout → claim):
+Full multisig rotation (26 Dec 2026): pot `GBDE27TMNFZGMOLBXXYQ64VKLLWYZGTX2QHFFAK7FLGUFFDEYIDCMSJD` (2-of-3, master key disabled).
 
 | Step | Transaction |
-|---|---|
-| Contribution — Sari | [`8fc97ef6…9588fb`](https://stellar.expert/explorer/testnet/tx/8fc97ef67171eba759a41fed05f0a2ced0883c4e8db6693063b22be0059588fb) |
-| Contribution — Budi | [`b770d0dc…f07360`](https://stellar.expert/explorer/testnet/tx/b770d0dc77b8577a5ebd9a05cb32c69782d31a2ee0c27d66741f416cb6f07360) |
-| Contribution — Rina | [`399c02df…acf42e5`](https://stellar.expert/explorer/testnet/tx/399c02df97c67bbbd5a2fab14e3b3794c330112f68a0aaee0c1c1dbffacf42e5) |
-| Payout (claimable balance) | [`4a25edef…6708ee`](https://stellar.expert/explorer/testnet/tx/4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee) |
-| Recipient claim | [`1634273f…70dca`](https://stellar.expert/explorer/testnet/tx/1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca) |
+| --- | --- |
+| Multisig setup | [398beb8a…](https://stellar.expert/explorer/testnet/tx/398beb8a5121ddad95e523a07049fcbeea8bd68137468d8a91dc92fff2b7eb3f) |
+| Payout round 0 → Sari | [152bc77f…](https://stellar.expert/explorer/testnet/tx/152bc77fd15c3a0ee7c67a2eac10362cfc9a4893e7b23cc1f27829e0e19c4d1d) |
+| Payout round 1 → Budi | [e74d5fb3…](https://stellar.expert/explorer/testnet/tx/e74d5fb3205e6f19765700c2ed24493e3d822f8d383b5ee4762a973ec8bd8ed6) |
+| Payout round 2 → Rina | [2e245e0c…](https://stellar.expert/explorer/testnet/tx/2e245e0cf055dc766d3efe36b6dde561e01f8a283fd3d63041b7a2c3936d2c7f) |
+| Final claim | [73eded4d…](https://stellar.expert/explorer/testnet/tx/73eded4d9f353b7b9cf33cd6dbc11027fd97c7002c0ca567178e228e329c2ad5) |
 
 ## Code layout
 

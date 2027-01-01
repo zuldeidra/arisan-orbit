@@ -63,9 +63,10 @@ browser; the repo demo runs it for real on Stellar testnet.</p>
 <div class="card"><h2>Proof on Stellar testnet</h2>
 <table>
 <tr><th>Step</th><th>Transaction</th></tr>
-<tr><td>3 contributions × 10 XLM</td><td><code>8fc97ef6…9588fb</code> · <code>b770d0dc…f07360</code> · <code>399c02df…acf42e5</code></td></tr>
-<tr><td>30 XLM claimable-balance payout</td><td><a href="https://stellar.expert/explorer/testnet/tx/4a25edef7096561c2adc10a5aab985a6b9900c06bdd5cd4a8bf7f2fc3f6708ee"><code>4a25edef…6708ee</code></a></td></tr>
-<tr><td>Recipient claim</td><td><a href="https://stellar.expert/explorer/testnet/tx/1634273fbe8a1ab795a819965c65cdc595cd8ad8da2af7dc2cf0c85687570dca"><code>1634273f…70dca</code></a></td></tr>
+<tr><td colspan="2">Full 3-round multisig rotation, 26 Dec 2026</td></tr>
+<tr><td>Multisig setup (2-of-3 pot, master key disabled)</td><td><a href="https://stellar.expert/explorer/testnet/tx/398beb8a5121ddad95e523a07049fcbeea8bd68137468d8a91dc92fff2b7eb3f"><code>398beb8a…b7eb3f</code></a></td></tr>
+<tr><td>Payout round 2 → Rina (claimable balance)</td><td><a href="https://stellar.expert/explorer/testnet/tx/2e245e0cf055dc766d3efe36b6dde561e01f8a283fd3d63041b7a2c3936d2c7f"><code>2e245e0c…c7f</code></a></td></tr>
+<tr><td>Final claim</td><td><a href="https://stellar.expert/explorer/testnet/tx/73eded4d9f353b7b9cf33cd6dbc11027fd97c7002c0ca567178e228e329c2ad5"><code>73eded4d…d5</code></a></td></tr>
 </table>
 <p class="small">Reproduce it yourself: <code>npm install &amp;&amp; node demo.mjs</code> — a full 3-round
 rotation, everyone receives the pot once, ~1 minute, no real funds.
